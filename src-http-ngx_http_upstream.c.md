@@ -60,6 +60,7 @@ ngx_http_upstream_connect(ngx_http_request_t *r, ngx_http_upstream_t *u)
 * [ngx_http_upstream_next](src-http-ngx_http_upstream.c#function-ngx_http_upstream_next)
 
 ### 呼び出し先
+* [ngx_http_upstream_ssl_init_connection](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_ssl_init_connection)
 * [ngx_http_upstream_send_request](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_send_request)
 
 
@@ -73,6 +74,7 @@ ngx_http_upstream_ssl_init_connection(ngx_http_request_t *r,
 
 ### 呼び出し元
 * [ngx_http_upstream_send_request_handler](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_send_request_handler)
+* [ngx_http_upstream_connect](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_connect)
 
 ### 呼び出し先
 * [ngx_http_upstream_ssl_handshake](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_ssl_handshake)
