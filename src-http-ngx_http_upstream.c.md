@@ -20,6 +20,8 @@ ngx_http_upstream_init_request(ngx_http_request_t *r)
 
 ### 呼び出し先
 * [ngx_http_upstream_cache](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_cache)
+* [ngx_http_upstream_connect](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_connect)
+* [ngx_http_upstream_resolve_handler](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_resolve_handler) 直接呼び出しではなく構造体のフィールドにセット
 
 ## function ngx_http_upstream_cache
 ```
@@ -31,12 +33,31 @@ ngx_http_upstream_cache(ngx_http_request_t *r, ngx_http_upstream_t *u)
 ### 呼び出し先
 * [ngx_http_file_cache_create_key](src-http-ngx_http_file_cache.c#function-ngx_http_file_cache_create_key)
 
+
+## function ngx_http_upstream_resolve_handler
+```
+static void
+ngx_http_upstream_resolve_handler(ngx_resolver_ctx_t *ctx)
+```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L1029-L1030)
+
+### 呼び出し元
+* [ngx_http_upstream_init_request](src-http-ngx_http_upstream.c#function-ngx_http_upstream_init_request)
+
+### 呼び出し先
+* [ngx_http_upstream_connect](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_connect)
+
 ## function ngx_http_upstream_connect
 ```
 static void
 ngx_http_upstream_connect(ngx_http_request_t *r, ngx_http_upstream_t *u)
 ```
 [ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L1341-L1342)
+
+### 呼び出し元
+* [ngx_http_upstream_init_request](src-http-ngx_http_upstream.c#function-ngx_http_upstream_init_request)
+* [ngx_http_upstream_resolve_handler](src-http-ngx_http_upstream.c#function-ngx_http_upstream_resolve_handler)
+* [ngx_http_upstream_next](src-http-ngx_http_upstream.c#function-ngx_http_upstream_next)
 
 ### 呼び出し先
 * [ngx_http_upstream_send_request](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_send_request)
@@ -180,6 +201,17 @@ ngx_http_upstream_store(ngx_http_request_t *r, ngx_http_upstream_t *u)
 * ngx_create_temp_file
 * ngx_http_map_uri_to_path
 * ngx_ext_rename_file
+
+## function ngx_http_upstream_next
+```
+static void
+ngx_http_upstream_next(ngx_http_request_t *r, ngx_http_upstream_t *u,
+    ngx_uint_t ft_type)
+```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L3941-L3943)
+
+### 呼び出し先
+* [ngx_http_upstream_connect](src-http-ngx_http_upstream.c#function-ngx_http_upstream_connect)
 
 
 ## function ngx_http_upstream_finalize_request
