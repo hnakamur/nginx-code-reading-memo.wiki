@@ -1,4 +1,4 @@
-## ngx_http_file_cache_create_key 関数
+## function ngx_http_file_cache_create_key
 ```
 void
 ngx_http_file_cache_create_key(ngx_http_request_t *r)
@@ -11,7 +11,7 @@ ngx_http_file_cache_create_key(ngx_http_request_t *r)
 * ngx_http_upstream_cache
 
 
-## ngx_http_file_cache_open 関数
+## function ngx_http_file_cache_open
 ```
 ngx_int_t
 ngx_http_file_cache_open(ngx_http_request_t *r)
@@ -40,14 +40,14 @@ rv が NGX_DECLINED 以外だったときは rv をそのまま返す。
 * ngx_http_upstream_cache
 * ngx_http_file_cache_reopen
 
-## ngx_http_file_cache_reopen 関数
+## function ngx_http_file_cache_reopen
 ```
 static ngx_int_t
 ngx_http_file_cache_reopen(ngx_http_request_t *r, ngx_http_cache_t *c)
 ```
 最後に ngx_http_file_cache_open を呼び出す。
 
-## ngx_http_file_cache_exists 関数
+## function ngx_http_file_cache_exists
 ```
 static ngx_int_t
 ngx_http_file_cache_exists(ngx_http_file_cache_t *cache, ngx_http_cache_t *c)
@@ -70,7 +70,7 @@ ngx_http_file_cache_exists(ngx_http_file_cache_t *cache, ngx_http_cache_t *c)
 * ngx_http_file_cache_update_variant
 
 
-## ngx_open_cached_file 関数
+## function ngx_open_cached_file
 ```
 ngx_int_t
 ngx_open_cached_file(ngx_open_file_cache_t *cache, ngx_str_t *name,
@@ -84,7 +84,7 @@ ngx_open_cached_file(ngx_open_file_cache_t *cache, ngx_str_t *name,
 * ngx_http_file_cache_open
 
 
-## ngx_http_file_cache_lookup 関数
+## function ngx_http_file_cache_lookup
 ```
 static ngx_http_file_cache_node_t *
 ngx_http_file_cache_lookup(ngx_http_file_cache_t *cache, u_char *key)
@@ -97,7 +97,7 @@ ngx_http_file_cache_lookup(ngx_http_file_cache_t *cache, u_char *key)
 * ngx_http_file_cache_exists
 
 
-## ngx_http_file_cache_update 関数
+## function ngx_http_file_cache_update
 ```
 void
 ngx_http_file_cache_update(ngx_http_request_t *r, ngx_temp_file_t *tf) 
@@ -109,7 +109,7 @@ ngx_http_file_cache_update(ngx_http_request_t *r, ngx_temp_file_t *tf)
 * ngx_http_upstream_process_request 
 
 
-## ngx_http_file_cache_read 関数
+## function ngx_http_file_cache_read
 ```
 static ngx_int_t
 ngx_http_file_cache_read(ngx_http_request_t *r, ngx_http_cache_t *c)
@@ -126,7 +126,7 @@ ngx_http_file_cache_aio_read を呼んでキャッシュファイルを読み込
 ### 呼び出し元
 * ngx_open_cached_file
 
-## ngx_http_file_cache_aio_read 関数
+## function ngx_http_file_cache_aio_read
 ```
 static ssize_t
 ngx_http_file_cache_aio_read(ngx_http_request_t *r, ngx_http_cache_t *c)
