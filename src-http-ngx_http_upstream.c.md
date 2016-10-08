@@ -31,6 +31,16 @@ ngx_http_upstream_cache(ngx_http_request_t *r, ngx_http_upstream_t *u)
 ### 呼び出し先
 * [ngx_http_file_cache_create_key](src-http-ngx_http_file_cache.c#function-ngx_http_file_cache_create_key)
 
+## function ngx_http_upstream_process_header
+```
+static void
+ngx_http_upstream_process_header(ngx_http_request_t *r, ngx_http_upstream_t *u)
+```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L2060-L2061)
+
+### 呼び出し先
+* [ngx_http_upstream_send_response](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_send_response)
+
 ## function ngx_http_upstream_send_response
 ```
 static void
