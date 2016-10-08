@@ -1,3 +1,27 @@
+## function ngx_http_upstream_init
+```
+void
+ngx_http_upstream_init(ngx_http_request_t *r)
+```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L484-L485)
+
+### 呼び出し先
+* [ngx_http_upstream_init_request](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_init_request)
+
+## function ngx_http_upstream_init_request
+```
+static void
+ngx_http_upstream_init_request(ngx_http_request_t *r)
+```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L521-L522)
+
+### 呼び出し先
+* [ngx_http_upstream_cache](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_cache)
+
+### 呼び出し元
+* [ngx_http_upstream_init](src-http-ngx_http_upstream.c#function-ngx_http_upstream_init)
+
+
 ## function ngx_http_upstream_cache
 ```
 static ngx_int_t
