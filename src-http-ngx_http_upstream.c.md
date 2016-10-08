@@ -1,4 +1,4 @@
-## ngx_http_upstream_cache 関数
+## function ngx_http_upstream_cache
 ```
 static ngx_int_t
 ngx_http_upstream_cache(ngx_http_request_t *r, ngx_http_upstream_t *u)
@@ -7,7 +7,7 @@ ngx_http_upstream_cache(ngx_http_request_t *r, ngx_http_upstream_t *u)
 ### 呼び出し先
 * ngx_http_file_cache_create_key
 
-## ngx_http_upstream_process_request 関数
+## function ngx_http_upstream_process_request
 ```
 static void
 ngx_http_upstream_process_request(ngx_http_request_t *r,    ngx_http_upstream_t *u)
@@ -19,7 +19,7 @@ ngx_http_upstream_process_request(ngx_http_request_t *r,    ngx_http_upstream_t 
 * ngx_http_upstream_finalize_request
 
 
-## ngx_http_upstream_store 関数
+## function ngx_http_upstream_store
 ```
 static void
 ngx_http_upstream_store(ngx_http_request_t *r, ngx_http_upstream_t *u)
@@ -41,7 +41,7 @@ ngx_http_upstream_store(ngx_http_request_t *r, ngx_http_upstream_t *u)
 ### 呼び出し元
 * ngx_http_upstream_process_request
 
-## ngx_http_upstream_finalize_request 関数
+## function ngx_http_upstream_finalize_request
 ```
 static void
 ngx_http_upstream_finalize_request(ngx_http_request_t *r,
