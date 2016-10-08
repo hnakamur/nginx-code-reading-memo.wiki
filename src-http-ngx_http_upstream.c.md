@@ -31,6 +31,26 @@ ngx_http_upstream_cache(ngx_http_request_t *r, ngx_http_upstream_t *u)
 ### 呼び出し先
 * [ngx_http_file_cache_create_key](src-http-ngx_http_file_cache.c#function-ngx_http_file_cache_create_key)
 
+## function ngx_http_upstream_connect
+```
+static void
+ngx_http_upstream_connect(ngx_http_request_t *r, ngx_http_upstream_t *u)
+```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L1341-L1342)
+
+### 呼び出し先
+* [ngx_http_upstream_send_request](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_send_request)
+
+## function ngx_http_upstream_ssl_handshake
+```
+static void
+ngx_http_upstream_ssl_handshake(ngx_connection_t *c)
+```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L1567-L1568)
+
+### 呼び出し先
+* [ngx_http_upstream_send_request](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_send_request)
+
 ## function ngx_http_upstream_send_request
 ```
 static void
@@ -39,8 +59,37 @@ ngx_http_upstream_send_request(ngx_http_request_t *r, ngx_http_upstream_t *u,
 ```
 [ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L1795-L1797)
 
+### 呼び出し元
+* [ngx_http_upstream_connect](src-http-ngx_http_upstream.c#function-ngx_http_upstream_connect)
+* [ngx_http_upstream_ssl_handshake](src-http-ngx_http_upstream.c#function-ngx_http_upstream_ssl_handshake)
+* [ngx_http_upstream_send_request_handler](src-http-ngx_http_upstream.c#function-ngx_http_upstream_send_request_handler)
+* [ngx_http_upstream_read_request_handler](src-http-ngx_http_upstream.c#function-ngx_http_upstream_read_request_handler)
+
 ### 呼び出し先
 * [ngx_http_upstream_process_header](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_process_header)
+
+## function ngx_http_upstream_send_request_handler
+```
+static void
+ngx_http_upstream_send_request_handler(ngx_http_request_t *r,
+    ngx_http_upstream_t *u)
+```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L2001-L2003)
+
+### 呼び出し先
+* [ngx_http_upstream_send_request](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_send_request)
+
+
+## function ngx_http_upstream_read_request_handler
+```
+static void
+ngx_http_upstream_read_request_handler(ngx_http_request_t *r)
+```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L2038-L2039)
+
+### 呼び出し先
+* [ngx_http_upstream_send_request](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_send_request)
+
 
 ## function ngx_http_upstream_process_header
 ```
