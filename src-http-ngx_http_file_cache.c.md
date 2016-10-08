@@ -9,7 +9,7 @@ ngx_http_file_cache_create_key(ngx_http_request_t *r)
 `r->cache->keys` の各要素を順に md5 でハッシュ化し `r->cache->key` と `r->cache->main` に設定する。
 
 ### 呼び出し元
-* ngx_http_upstream_cache
+* [ngx_http_upstream_cache](src-http-ngx_http_upstream.c#function-ngx_http_upstream_cache)
 
 
 ## function ngx_http_file_cache_open
@@ -34,13 +34,13 @@ rv が NGX_DECLINED だったときは ngx_http_file_cache_lock を実行して�
 rv が NGX_DECLINED 以外だったときは rv をそのまま返す。
 
 ### 呼び出し先
-* ngx_http_file_cache_read
-* ngx_http_file_cache_exists
-* ngx_open_cached_file
+* [ngx_http_file_cache_read](src-core-ngx_open_file_cache.c#function-ngx_http_file_cache_read)
+* [ngx_http_file_cache_exists](src-core-ngx_open_file_cache.c#function-ngx_http_file_cache_exists)
+* [ngx_open_cached_file](src-core-ngx_open_file_cache.c#function-ngx_open_cached_file)
 
 ### 呼び出し元
-* ngx_http_upstream_cache
-* ngx_http_file_cache_reopen
+* [ngx_http_upstream_cache](src-http-ngx_http_upstream.c#function-ngx_http_upstream_cache)
+* [ngx_http_file_cache_reopen](src-core-ngx_open_file_cache.c#function-ngx_http_file_cache_reopen)
 
 ## function ngx_http_file_cache_reopen
 ```
@@ -67,27 +67,13 @@ ngx_http_file_cache_exists(ngx_http_file_cache_t *cache, ngx_http_cache_t *c)
 * NGX_ERROR: プールからのキャッシュノードのメモリ割り当てに失敗した場合
 
 ### 呼び出し先
-* ngx_http_file_cache_lookup
+* [ngx_http_file_cache_lookup](src-core-ngx_open_file_cache.c#function-ngx_http_file_cache_lookup)
+
 
 ### 呼び出し元
 * ngx_http_file_cache_create
-* ngx_http_file_cache_open
+* [ngx_http_file_cache_open](src-core-ngx_open_file_cache.c#function-ngx_http_file_cache_open)
 * ngx_http_file_cache_update_variant
-
-
-## function ngx_open_cached_file
-```
-ngx_int_t
-ngx_open_cached_file(ngx_open_file_cache_t *cache, ngx_str_t *name,
-    ngx_open_file_info_t *of, ngx_pool_t *pool)
-```
-
-### 呼び出し先
-* ngx_open_file_lookup
-
-### 呼び出し元
-* ngx_http_file_cache_open
-
 
 ## function ngx_http_file_cache_lookup
 ```
@@ -100,7 +86,7 @@ ngx_http_file_cache_lookup(ngx_http_file_cache_t *cache, u_char *key)
 
 ### 呼び出し元
 * ngx_http_file_cache_add
-* ngx_http_file_cache_exists
+* [ngx_http_file_cache_exists](src-core-ngx_open_file_cache.c#function-ngx_http_file_cache_exists)
 
 
 ## function ngx_http_file_cache_update
@@ -113,7 +99,7 @@ ngx_http_file_cache_update(ngx_http_request_t *r, ngx_temp_file_t *tf)
 キャッシュファイルを中間ファイルから最終的なファイル名にリネームする。
 
 ### 呼び出し元
-* ngx_http_upstream_process_request 
+* [ngx_http_upstream_process_request](src-http-ngx_http_upstream.c#function-ngx_http_upstream_process_request)
 
 
 ## function ngx_http_file_cache_read
@@ -128,11 +114,11 @@ ngx_http_file_cache_aio_read を呼んでキャッシュファイルを読み込
 キャッシュのvaryが一致しなかった場合は ngx_http_file_cache_reopen を呼び出して関数を抜ける。
 
 ### 呼び出し先
-* ngx_http_file_cache_aio_read
-* ngx_http_file_cache_reopen
+* [ngx_http_file_cache_aio_read](src-core-ngx_open_file_cache.c#function-ngx_http_file_cache_aio_read)
+* [ngx_http_file_cache_reopen](src-core-ngx_open_file_cache.c#function-ngx_http_file_cache_reopen)
 
 ### 呼び出し元
-* ngx_open_cached_file
+* [ngx_open_cached_file](src-core-ngx_open_file_cache.c#function-ngx_open_cached_file)
 
 ## function ngx_http_file_cache_aio_read
 ```
@@ -145,7 +131,7 @@ NGX_HAVE_FILE_AIO か NGX_THREADS が定義されていたら
 ngx_http_get_module_loc_conf を呼んで ngx_http_core_module の設定情報を取得。
 
 NGX_HAVE_FILE_AIO が定義されていて aio を使う設定になっていたら
-ngx_http_file_cache_aio_read を呼んでキャッシュファイルを読み込む。
+ngx_file_aio_read を呼んでキャッシュファイルを読み込む。
 戻り値が NGX_AGAIN 以外なら ``c->reading`` に 0 を設定し、 NGX_AGAIN なら ``c->reading`` に 1 を設定する。
 
 NGX_THREADS が定義されていて aio_threads を使う設定になっていたら
@@ -161,6 +147,6 @@ ngx_read_file を呼んでキャッシュファイルを読み込む。
 
 ### 呼び出し先
 * ngx_http_get_module_loc_conf
-* ngx_http_file_cache_aio_read
+* ngx_file_aio_read
 * ngx_thread_read
 * ngx_read_file
