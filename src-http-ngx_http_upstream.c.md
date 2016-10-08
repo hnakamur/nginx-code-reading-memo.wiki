@@ -15,11 +15,11 @@ ngx_http_upstream_init_request(ngx_http_request_t *r)
 ```
 [ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L521-L522)
 
-### 呼び出し先
-* [ngx_http_upstream_cache](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_cache)
-
 ### 呼び出し元
 * [ngx_http_upstream_init](src-http-ngx_http_upstream.c#function-ngx_http_upstream_init)
+
+### 呼び出し先
+* [ngx_http_upstream_cache](src-http-ngx_http_file_cache.c#function-ngx_http_upstream_cache)
 
 ## function ngx_http_upstream_cache
 ```
@@ -85,13 +85,13 @@ ngx_http_upstream_store(ngx_http_request_t *r, ngx_http_upstream_t *u)
 
 で upstream からパイプで中間ファイルに書き込むようにする。
 
+### 呼び出し元
+* [ngx_http_upstream_process_request](src-http-ngx_http_upstream.c#function-ngx_http_upstream_process_request)
+
 ### 呼び出し先
 * ngx_create_temp_file
 * ngx_http_map_uri_to_path
 * ngx_ext_rename_file
-
-### 呼び出し元
-* [ngx_http_upstream_process_request](src-http-ngx_http_upstream.c#function-ngx_http_upstream_process_request)
 
 
 ## function ngx_http_upstream_finalize_request
