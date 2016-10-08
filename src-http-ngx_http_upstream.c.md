@@ -21,7 +21,6 @@ ngx_http_upstream_init_request(ngx_http_request_t *r)
 ### 呼び出し元
 * [ngx_http_upstream_init](src-http-ngx_http_upstream.c#function-ngx_http_upstream_init)
 
-
 ## function ngx_http_upstream_cache
 ```
 static ngx_int_t
@@ -32,6 +31,27 @@ ngx_http_upstream_cache(ngx_http_request_t *r, ngx_http_upstream_t *u)
 ### 呼び出し先
 * [ngx_http_file_cache_create_key](src-http-ngx_http_file_cache.c#function-ngx_http_file_cache_create_key)
 
+## function ngx_http_upstream_process_downstream
+```
+static void
+ngx_http_upstream_process_downstream(ngx_http_request_t *r)
+```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L3616-L3617)
+
+### 呼び出し先
+* [ngx_http_upstream_process_request](src-http-ngx_http_upstream.c#function-ngx_http_upstream_process_request)
+
+## function ngx_http_upstream_process_upstream
+```
+static void
+ngx_http_upstream_process_upstream(ngx_http_request_t *r,
+    ngx_http_upstream_t *u)
+```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L3690-L3692)
+
+### 呼び出し先
+* [ngx_http_upstream_process_request](src-http-ngx_http_upstream.c#function-ngx_http_upstream_process_request)
+
 ## function ngx_http_upstream_process_request
 ```
 static void
@@ -39,6 +59,10 @@ ngx_http_upstream_process_request(ngx_http_request_t *r,
     ngx_http_upstream_t *u)
 ```
 [ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L3758-L3760)
+
+### 呼び出し元
+* [ngx_http_upstream_process_downstream](src-http-ngx_http_upstream.c#function-ngx_http_upstream_process_downstream)
+* [ngx_http_upstream_process_upstream](src-http-ngx_http_upstream.c#function-ngx_http_upstream_process_upstream)
 
 ### 呼び出し先
 * [ngx_http_upstream_store](src-http-ngx_http_upstream.c#function-ngx_http_upstream_store)
