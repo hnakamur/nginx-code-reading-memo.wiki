@@ -5,7 +5,7 @@ ngx_http_upstream_cache(ngx_http_request_t *r, ngx_http_upstream_t *u)
 ```
 
 ### 呼び出し先
-* [ngx_http_file_cache_create_key](/nginx-code-reading-memo/wiki/src-http-ngx_http_file_cache.c#function-ngx_http_file_cache_create_key)
+* [ngx_http_file_cache_create_key](src-http-ngx_http_file_cache.c#function-ngx_http_file_cache_create_key)
 
 ## function ngx_http_upstream_process_request
 ```
