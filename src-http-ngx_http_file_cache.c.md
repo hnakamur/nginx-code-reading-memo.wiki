@@ -3,6 +3,7 @@
 void
 ngx_http_file_cache_create_key(ngx_http_request_t *r)
 ```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_file_cache.c#L226-L227)
 
 キャッシュのキーを作成する。
 `r->cache->keys` の各要素を順に md5 でハッシュ化し `r->cache->key` と `r->cache->main` に設定する。
@@ -16,6 +17,7 @@ ngx_http_file_cache_create_key(ngx_http_request_t *r)
 ngx_int_t
 ngx_http_file_cache_open(ngx_http_request_t *r)
 ```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_file_cache.c#L263-L264)
 
 `c->reading` が 0 以外なら ngx_http_file_cache_read を実行して関数を抜ける。
 
@@ -45,6 +47,8 @@ rv が NGX_DECLINED 以外だったときは rv をそのまま返す。
 static ngx_int_t
 ngx_http_file_cache_reopen(ngx_http_request_t *r, ngx_http_cache_t *c)
 ```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_file_cache.c#L1202-L1203)
+
 最後に ngx_http_file_cache_open を呼び出す。
 
 ## function ngx_http_file_cache_exists
@@ -52,6 +56,7 @@ ngx_http_file_cache_reopen(ngx_http_request_t *r, ngx_http_cache_t *c)
 static ngx_int_t
 ngx_http_file_cache_exists(ngx_http_file_cache_t *cache, ngx_http_cache_t *c)
 ```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_file_cache.c#L814-L815)
 
 `cache` 内に `c->key` の有効なキャッシュノードが存在するかを返す。
 
@@ -89,6 +94,7 @@ ngx_open_cached_file(ngx_open_file_cache_t *cache, ngx_str_t *name,
 static ngx_http_file_cache_node_t *
 ngx_http_file_cache_lookup(ngx_http_file_cache_t *cache, u_char *key)
 ```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_file_cache.c#L962-L963)
 
 `cache` 内でキーに対応するキャッシュを取得して返す。無い場合は NULL を返す。
 
@@ -102,6 +108,7 @@ ngx_http_file_cache_lookup(ngx_http_file_cache_t *cache, u_char *key)
 void
 ngx_http_file_cache_update(ngx_http_request_t *r, ngx_temp_file_t *tf) 
 ```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_file_cache.c#L1348-L1349)
 
 キャッシュファイルを中間ファイルから最終的なファイル名にリネームする。
 
@@ -114,6 +121,7 @@ ngx_http_file_cache_update(ngx_http_request_t *r, ngx_temp_file_t *tf)
 static ngx_int_t
 ngx_http_file_cache_read(ngx_http_request_t *r, ngx_http_cache_t *c)
 ```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_file_cache.c#L524-L525)
 
 ngx_http_file_cache_aio_read を呼んでキャッシュファイルを読み込む。
 読み取った後いくつかのチェックを行う。
@@ -131,6 +139,7 @@ ngx_http_file_cache_aio_read を呼んでキャッシュファイルを読み込
 static ssize_t
 ngx_http_file_cache_aio_read(ngx_http_request_t *r, ngx_http_cache_t *c)
 ```
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_file_cache.c#L661-L662)
 
 NGX_HAVE_FILE_AIO か NGX_THREADS が定義されていたら
 ngx_http_get_module_loc_conf を呼んで ngx_http_core_module の設定情報を取得。
