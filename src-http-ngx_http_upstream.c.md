@@ -11,9 +11,10 @@ ngx_http_upstream_cache(ngx_http_request_t *r, ngx_http_upstream_t *u)
 ## function ngx_http_upstream_process_request
 ```
 static void
-ngx_http_upstream_process_request(ngx_http_request_t *r,    ngx_http_upstream_t *u)
+ngx_http_upstream_process_request(ngx_http_request_t *r,
+    ngx_http_upstream_t *u)
 ```
-[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L3758-L3759)
+[ソース](https://github.com/nginx/nginx/blob/4c4fdc475450d4faa5a996ff0087ef005ee8a232/src/http/ngx_http_upstream.c#L3758-L3760)
 
 ### 呼び出し先
 * [ngx_http_upstream_store](src-http-ngx_http_upstream.c#function-ngx_http_upstream_store)
