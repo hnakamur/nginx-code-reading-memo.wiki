@@ -1,0 +1,6 @@
+====================
+nginx git version
+====================
+
+  $ git rev-parse HEAD
+  4c4fdc475450d4faa5a996ff0087ef005ee8a232
