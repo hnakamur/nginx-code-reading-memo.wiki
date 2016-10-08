@@ -17,7 +17,7 @@ ngx_http_upstream_process_request(ngx_http_request_t *r,    ngx_http_upstream_t 
 
 ### 呼び出し先
 * [ngx_http_upstream_store](src-http-ngx_http_upstream.c#function-ngx_http_upstream_store)
-* ngx_http_file_cache_update
+* [ngx_http_file_cache_update](src-http-ngx_http_file_cache.c#function-ngx_http_file_cache_update)
 * [ngx_http_upstream_finalize_request](src-http-ngx_http_upstream.c#function-ngx_http_upstream_finalize_request)
 
 
